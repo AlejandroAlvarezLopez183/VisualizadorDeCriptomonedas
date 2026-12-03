@@ -9,19 +9,25 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
+import tradingia.UI.Estilos;
 import tradingia.UI.MenuPrincipal;
 
 public class VistaWebNoticia {
     private final VBox view;
 
     public VistaWebNoticia(String url, MenuPrincipal menuPrincipal) {
-        view = new VBox(10);
-        view.setPadding(new Insets(15));
+        view = new VBox(12);
+        view.setPadding(new Insets(18));
+        view.setStyle("-fx-background-color: " + Estilos.BG_DARK + ";");
 
         // 1. Botón para regresar a la lista
         Button btnRegresar = new Button("← Volver a la lista de noticias");
-        btnRegresar.setStyle("-fx-background-color: transparent; -fx-font-size: 14px; -fx-text-fill: #2980b9;");
+        btnRegresar.setStyle(Estilos.STYLE_BTN_GHOST);
         btnRegresar.setCursor(Cursor.HAND);
+        btnRegresar.setOnMouseEntered(e -> btnRegresar.setStyle(
+            Estilos.STYLE_BTN_GHOST + " -fx-text-fill: " + Estilos.TEXT_PRIMARY + ";"
+        ));
+        btnRegresar.setOnMouseExited(e -> btnRegresar.setStyle(Estilos.STYLE_BTN_GHOST));
         btnRegresar.setOnAction(e -> menuPrincipal.mostrarVistaListaNoticias());
 
         // 2. Creamos el componente WebView

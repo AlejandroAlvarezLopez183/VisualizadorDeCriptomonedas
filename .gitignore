@@ -1,0 +1,33 @@
+# Maven / Build outputs
+target/
+build/
+dist/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/
+
+# Local database & environment secrets
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.local
+
+# Notas y planificación local
+ANALISIS_PROYECTO.md
+TASKS.md
+
+# OS files
+.DS_Store
+Thumbs.db
+

@@ -1,6 +1,7 @@
 package tradingia.UI;
-import tradingia.UI.componentes.VistaWebNoticia;
-import javafx.application.HostServices; // <-- 1. AÑADE ESTE IMPORT
+
+import javafx.application.HostServices;
+import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import tradingia.UI.componentes.BarraSuperior;
 import tradingia.UI.componentes.PanelNavegacion;
@@ -9,16 +10,20 @@ import tradingia.UI.componentes.VistaHome;
 import tradingia.UI.componentes.VistaListaMonedas;
 import tradingia.UI.componentes.VistaListaNoticias;
 import tradingia.UI.componentes.VistaPortafolio;
+import tradingia.UI.componentes.VistaWebNoticia;
+import tradingia.api.AppContext;
 
 public class MenuPrincipal {
     private final BorderPane root;
-    private final HostServices hostServices; // <-- 2. AÑADE ESTA PROPIEDAD
+    private final HostServices hostServices;
+    private final AppContext appContext;
+    private Runnable onDisposeVistaActual;
 
-    // 3. MODIFICA EL CONSTRUCTOR PARA RECIBIR HostServices
     public MenuPrincipal(HostServices hostServices) {
-        this.hostServices = hostServices; // Guarda la referencia
+        this.hostServices = hostServices;
+        this.appContext = new AppContext();
         this.root = new BorderPane();
-        root.setStyle("-fx-background-color: #bdc3c7;");
+        root.setStyle(Estilos.STYLE_ROOT);
 
         BarraSuperior barraSuperior = new BarraSuperior();
         PanelNavegacion panelNavegacion = new PanelNavegacion(this);
@@ -29,40 +34,61 @@ public class MenuPrincipal {
         mostrarVistaHome();
     }
 
-    // 4. AÑADE ESTE MÉTODO PARA QUE OTRAS CLASES PUEDAN USARLO
+    private void cambiarVista(Node nuevaVista, Runnable onDispose) {
+        disposeVistaActual();
+        this.onDisposeVistaActual = onDispose;
+        root.setCenter(nuevaVista);
+    }
+
+    public void disposeVistaActual() {
+        if (onDisposeVistaActual != null) {
+            onDisposeVistaActual.run();
+            onDisposeVistaActual = null;
+        }
+    }
+
+    public void shutdown() {
+        disposeVistaActual();
+        appContext.shutdown();
+    }
+
+    public AppContext getAppContext() {
+        return appContext;
+    }
+
     public HostServices getHostServices() {
         return hostServices;
     }
 
     public void mostrarVistaHome() {
-        VistaHome vistaHome = new VistaHome();
-        root.setCenter(vistaHome.getView());
+        VistaHome vistaHome = new VistaHome(this, appContext);
+        cambiarVista(vistaHome.getView(), vistaHome::dispose);
     }
+
     public void mostrarVistaWebNoticia(String url) {
         VistaWebNoticia vistaWeb = new VistaWebNoticia(url, this);
-        root.setCenter(vistaWeb.getView());
+        cambiarVista(vistaWeb.getView(), null);
     }
+
     public void mostrarVistaPortafolio() {
-        VistaPortafolio vistaPortafolio = new VistaPortafolio();
-        root.setCenter(vistaPortafolio.getView());
+        VistaPortafolio vistaPortafolio = new VistaPortafolio(appContext);
+        cambiarVista(vistaPortafolio.getView(), vistaPortafolio::dispose);
     }
 
     public void mostrarVistaListaMonedas() {
-        VistaListaMonedas vistaLista = new VistaListaMonedas(this);
-        root.setCenter(vistaLista.getView());
+        VistaListaMonedas vistaLista = new VistaListaMonedas(this, appContext);
+        cambiarVista(vistaLista.getView(), null);
     }
 
     public void mostrarVistaDetalle(String nombreMoneda, String apiSymbol) {
-        VistaDetalleMoneda vistaDetalle = new VistaDetalleMoneda(nombreMoneda, apiSymbol, this);
-        root.setCenter(vistaDetalle.getView());
+        VistaDetalleMoneda vistaDetalle = new VistaDetalleMoneda(nombreMoneda, apiSymbol, this, appContext);
+        cambiarVista(vistaDetalle.getView(), vistaDetalle::dispose);
     }
 
     public void mostrarVistaListaNoticias() {
-        VistaListaNoticias vistaNoticias = new VistaListaNoticias(this);
-        root.setCenter(vistaNoticias.getView());
+        VistaListaNoticias vistaNoticias = new VistaListaNoticias(this, appContext);
+        cambiarVista(vistaNoticias.getView(), null);
     }
-
-    // El método mostrarVistaDetalleNoticia ya no es necesario y se ha eliminado
 
     public BorderPane getRoot() {
         return root;

@@ -1,9 +1,0 @@
-<component name="libraryTable">
-  <library name="TradingIA">
-    <CLASSES>
-      <root url="jar://$PROJECT_DIR$/dist/TradingIA.jar!/" />
-    </CLASSES>
-    <JAVADOC />
-    <SOURCES />
-  </library>
-</component>

@@ -1,0 +1,386 @@
+/* ============================================================================
+ * TradingIA — Tema Global Dark Fintech
+ * ============================================================================ */
+
+.root {
+    -fx-base: #111827;
+    -fx-background: #0b0f17;
+    -fx-control-inner-background: #0f1623;
+    -fx-accent: #00d4aa;
+    -fx-focus-color: #00d4aa;
+    -fx-faint-focus-color: rgba(0, 212, 170, 0.18);
+    -fx-font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-text-fill: #f1f5f9;
+}
+
+/* ── ScrollPane & ScrollBars ──────────────────────────────────────────────── */
+.scroll-pane {
+    -fx-background-color: #0b0f17;
+    -fx-background: #0b0f17;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #0b0f17;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+    -fx-pref-height: 8px;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #243044;
+    -fx-background-radius: 6px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #364766;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+/* ── LineChart (Gráficas de precio) ───────────────────────────────────────── */
+.chart {
+    -fx-background-color: transparent;
+    -fx-padding: 8 4 8 4;
+}
+
+.chart-title {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 8 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: #0d131f;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1e293b;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: rgba(148, 163, 184, 0.08);
+    -fx-stroke-dash-array: 4 4;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: rgba(148, 163, 184, 0.12);
+    -fx-stroke-dash-array: 4 4;
+}
+
+.chart-alternative-row-fill {
+    -fx-fill: transparent;
+}
+
+.chart-alternative-column-fill {
+    -fx-fill: transparent;
+}
+
+.axis {
+    -fx-tick-label-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-tick-mark-visible: false;
+    -fx-minor-tick-visible: false;
+}
+
+.axis-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.default-color0.chart-series-line {
+    -fx-stroke: #00d4aa;
+    -fx-stroke-width: 2.2px;
+}
+
+.chart-legend {
+    -fx-background-color: #0f1623;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1f2937;
+    -fx-border-radius: 8px;
+    -fx-padding: 8 12 8 12;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+/* ── PieChart (Distribución de Portafolio) ────────────────────────────────── */
+.chart-pie-label {
+    -fx-fill: #cbd5e1;
+    -fx-font-size: 11px;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #475569;
+}
+
+.default-color0.chart-pie { -fx-pie-color: #00d4aa; }
+.default-color1.chart-pie { -fx-pie-color: #3b82f6; }
+.default-color2.chart-pie { -fx-pie-color: #8b5cf6; }
+.default-color3.chart-pie { -fx-pie-color: #f59e0b; }
+.default-color4.chart-pie { -fx-pie-color: #f43f5e; }
+.default-color5.chart-pie { -fx-pie-color: #06b6d4; }
+.default-color6.chart-pie { -fx-pie-color: #22c55e; }
+.default-color7.chart-pie { -fx-pie-color: #6366f1; }
+
+/* ── TableView ────────────────────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: #111827;
+    -fx-border-color: #1f2937;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0f1623;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: transparent transparent #1f2937 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10 0 10;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #111827;
+    -fx-border-color: transparent transparent rgba(31, 41, 55, 0.7) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #131b2b;
+}
+
+.table-view .table-row-cell:empty {
+    -fx-background-color: #111827;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #1a2438;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: rgba(0, 212, 170, 0.14);
+}
+
+.table-view .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 0 10 0 10;
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 13px;
+}
+
+/* ── ListView ─────────────────────────────────────────────────────────────── */
+.list-view {
+    -fx-background-color: #0d131f;
+    -fx-border-color: #1f2937;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f1f5f9;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 13px;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #182235;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: rgba(0, 212, 170, 0.16);
+    -fx-text-fill: #00d4aa;
+    -fx-font-weight: bold;
+}
+
+/* ── Inputs, DatePicker, CheckBox, ProgressIndicator ──────────────────────── */
+.text-field {
+    -fx-background-color: #0d131f;
+    -fx-text-fill: #f1f5f9;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #243044;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused {
+    -fx-border-color: #00d4aa;
+}
+
+.date-picker {
+    -fx-background-color: #0d131f;
+    -fx-border-color: #243044;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+}
+
+.date-picker > .text-field {
+    -fx-border-color: transparent;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: #182235;
+    -fx-background-radius: 0 7 7 0;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #94a3b8;
+}
+
+.date-picker-popup {
+    -fx-background-color: #111827;
+    -fx-border-color: #243044;
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #0f1623;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: #f1f5f9;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: #111827;
+    -fx-text-fill: #e2e8f0;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #1e293b;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #00d4aa;
+    -fx-text-fill: #070a10;
+    -fx-font-weight: bold;
+}
+
+.check-box {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+}
+
+.check-box .box {
+    -fx-background-color: #0d131f;
+    -fx-border-color: #334155;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #00d4aa;
+    -fx-border-color: #00d4aa;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #070a10;
+}
+
+.progress-indicator {
+    -fx-progress-color: #00d4aa;
+}
+
+/* ── DialogPane & Alerts ──────────────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: #111827;
+    -fx-border-color: #1f2937;
+    -fx-border-width: 1px;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: #0f1623;
+    -fx-border-color: transparent transparent #1f2937 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 18 14 18;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .content.label {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: #0f1623;
+    -fx-border-color: #1f2937 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 16 12 16;
+}
+
+/* ── Botones de periodo (gráfica) ─────────────────────────────────────────── */
+.period-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.period-btn:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f1f5f9;
+}
+
+.period-btn-active {
+    -fx-background-color: rgba(0, 212, 170, 0.16);
+    -fx-text-fill: #00d4aa;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 6px;
+    -fx-border-color: rgba(0, 212, 170, 0.45);
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+

@@ -4,8 +4,9 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
+import tradingia.UI.Estilos;
 
 import java.util.List;
 
@@ -13,63 +14,90 @@ public class PanelResumenPortafolio {
     private final HBox view;
 
     public PanelResumenPortafolio(List<TablaActivosPortafolio.ActivoAgregado> activos) {
-        view = new HBox(20);
-        view.setPadding(new Insets(10));
+        view = new HBox(16);
+        view.setPadding(new Insets(4));
         view.setAlignment(Pos.CENTER);
 
-        // --- Lógica de Cálculo ---
+        // ── Cálculos ──────────────────────────────────────────────────────────
         double valorTotal = 0;
         double gananciaTotal = 0;
         TablaActivosPortafolio.ActivoAgregado mejorActivo = null;
 
-        for (TablaActivosPortafolio.ActivoAgregado activo : activos) {
-            valorTotal += activo.getValorActualMXN();
-            gananciaTotal += activo.getGananciaPerdidaNumericaMXN();
-            if (mejorActivo == null || activo.getGananciaPerdidaNumericaMXN() > mejorActivo.getGananciaPerdidaNumericaMXN()) {
-                mejorActivo = activo;
+        for (TablaActivosPortafolio.ActivoAgregado a : activos) {
+            valorTotal   += a.getValorActualMXN();
+            gananciaTotal += a.getGananciaPerdidaNumericaMXN();
+            if (mejorActivo == null ||
+                a.getGananciaPerdidaNumericaMXN() > mejorActivo.getGananciaPerdidaNumericaMXN()) {
+                mejorActivo = a;
             }
         }
 
         double costoTotal = valorTotal - gananciaTotal;
-        double porcentajeGananciaTotal = (costoTotal > 0) ? (gananciaTotal / costoTotal) * 100 : 0;
-        String gananciaTotalStr = String.format("%+.2f%% %s", porcentajeGananciaTotal, porcentajeGananciaTotal >= 0 ? "Verde" : "Rojo");
+        double pct = (costoTotal > 0) ? (gananciaTotal / costoTotal) * 100 : 0;
+        boolean pctPos = pct >= 0;
 
-        String nombreMejorActivo = "N/A";
-        String gananciaMejorActivo = "$0.00";
+        String nombreMejor = "N/A";
+        String gananciaMejor = "$0.00";
         if (mejorActivo != null && mejorActivo.getGananciaPerdidaNumericaMXN() > 0) {
-            nombreMejorActivo = mejorActivo.getNombre();
-            gananciaMejorActivo = String.format("+%.2f", mejorActivo.getGananciaPerdidaNumericaMXN());
+            nombreMejor  = mejorActivo.getNombre();
+            gananciaMejor = String.format("+%.2f MXN", mejorActivo.getGananciaPerdidaNumericaMXN());
         }
 
-        // --- Creación de Widgets ---
-        VBox tarjetaValor = crearTarjeta("Valor Total del Portafolio (MXN)", String.format("$%,.2f", valorTotal), "");
-        VBox tarjetaPL = crearTarjeta("Ganancia/Pérdida Total (MXN)", String.format("$%+.2f", gananciaTotal), gananciaTotalStr);
-        VBox tarjetaMejorActivo = crearTarjeta("Mejor Activo", nombreMejorActivo, gananciaMejorActivo);
+        // ── Tarjetas ──────────────────────────────────────────────────────────
+        VBox tarjetaValor  = crearTarjeta(
+            "💼  Valor Total del Portafolio",
+            String.format("$%,.2f MXN", valorTotal), null, true
+        );
+        VBox tarjetaPL = crearTarjeta(
+            "📊  Ganancia/Pérdida Total",
+            String.format("$%+,.2f MXN", gananciaTotal),
+            String.format("%+.2f%%", pct), pctPos
+        );
+        VBox tarjetaMejor  = crearTarjeta(
+            "🏆  Mejor Activo",
+            nombreMejor, gananciaMejor, true
+        );
 
-        view.getChildren().addAll(tarjetaValor, tarjetaPL, tarjetaMejorActivo);
+        view.getChildren().addAll(tarjetaValor, tarjetaPL, tarjetaMejor);
     }
 
-    private VBox crearTarjeta(String titulo, String valor, String extra) {
-        // ... (este método no cambia)
-        VBox tarjeta = new VBox(5);
-        tarjeta.setPrefWidth(250);
-        tarjeta.setPadding(new Insets(15));
-        tarjeta.setStyle("-fx-background-color: #ecf0f1; -fx-background-radius: 8;");
+    private VBox crearTarjeta(String titulo, String valor, String extra, boolean positivo) {
+        VBox t = new VBox(6);
+        t.setMinWidth(200);
+        t.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(t, Priority.ALWAYS);
+        t.setPadding(new Insets(18, 18, 18, 18));
+        t.setStyle(Estilos.STYLE_SURFACE);
+
         Label lblTitulo = new Label(titulo);
-        lblTitulo.setStyle("-fx-font-weight: bold;");
+        lblTitulo.setStyle(
+            "-fx-text-fill: " + Estilos.TEXT_SECONDARY + "; " +
+            "-fx-font-size: 11px; " +
+            "-fx-font-weight: bold;"
+        );
+
         Label lblValor = new Label(valor);
-        lblValor.setFont(new Font(20));
-        tarjeta.getChildren().addAll(lblTitulo, lblValor);
-        if (!extra.isEmpty()) {
+        lblValor.setStyle(
+            "-fx-text-fill: " + Estilos.TEXT_PRIMARY + "; " +
+            "-fx-font-size: 20px; " +
+            "-fx-font-weight: bold;"
+        );
+
+        t.getChildren().addAll(lblTitulo, lblValor);
+
+        if (extra != null && !extra.isEmpty()) {
             Label lblExtra = new Label(extra);
-            if (extra.contains("Verde")) lblExtra.setStyle("-fx-text-fill: #27ae60;");
-            else if (extra.contains("Rojo")) lblExtra.setStyle("-fx-text-fill: #c0392b;");
-            tarjeta.getChildren().add(lblExtra);
+            lblExtra.setStyle(Estilos.styleBadge(positivo));
+            t.getChildren().add(lblExtra);
         }
-        return tarjeta;
+
+        t.setOnMouseEntered(e -> t.setStyle(
+            Estilos.STYLE_SURFACE.replace(Estilos.BG_SURFACE, Estilos.BG_CARD)
+        ));
+        t.setOnMouseExited(e -> t.setStyle(Estilos.STYLE_SURFACE));
+
+        return t;
     }
 
-    public HBox getView() {
-        return view;
-    }
+    public HBox getView() { return view; }
 }

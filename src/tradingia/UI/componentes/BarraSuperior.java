@@ -4,20 +4,62 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import javafx.scene.text.Font;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import tradingia.UI.Estilos;
 
 public class BarraSuperior {
     private final HBox view;
 
     public BarraSuperior() {
-        Label titulo = new Label("TradingIA Dashboard");
-        titulo.setFont(new Font("Arial", 24));
-        titulo.setStyle("-fx-text-fill: #FFFFFF;");
+        // ── Logo ─────────────────────────────────────────────────────────────
+        Label lblIcono = new Label("◈");
+        lblIcono.setStyle(
+            "-fx-text-fill: " + Estilos.ACCENT + "; " +
+            "-fx-font-size: 22px;"
+        );
 
-        view = new HBox(titulo);
-        view.setPadding(new Insets(15));
+        Label lblNombre = new Label("TradingIA");
+        lblNombre.setStyle(
+            "-fx-text-fill: " + Estilos.TEXT_PRIMARY + "; " +
+            "-fx-font-size: 20px; " +
+            "-fx-font-weight: bold; " +
+            "-fx-font-family: 'Segoe UI', Arial, sans-serif;"
+        );
+
+        Label lblBeta = new Label("BETA");
+        lblBeta.setStyle(
+            "-fx-background-color: " + Estilos.ACCENT_DIM + "; " +
+            "-fx-text-fill: #0d1117; " +
+            "-fx-font-size: 9px; " +
+            "-fx-font-weight: bold; " +
+            "-fx-background-radius: 3; " +
+            "-fx-padding: 1 5 1 5;"
+        );
+
+        HBox logoBox = new HBox(8, lblIcono, lblNombre, lblBeta);
+        logoBox.setAlignment(Pos.CENTER_LEFT);
+
+        // ── Spacer ───────────────────────────────────────────────────────────
+        Pane spacer = new Pane();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        // ── Info derecha ─────────────────────────────────────────────────────
+        Label lblMercado = new Label("●  Mercado 24/7 Activo");
+        lblMercado.setStyle(
+            "-fx-background-color: rgba(34,197,94,0.12); " +
+            "-fx-text-fill: " + Estilos.GREEN + "; " +
+            "-fx-font-size: 11px; " +
+            "-fx-font-weight: bold; " +
+            "-fx-background-radius: 12; " +
+            "-fx-padding: 4 10 4 10;"
+        );
+
+        // ── Layout ───────────────────────────────────────────────────────────
+        view = new HBox(12, logoBox, spacer, lblMercado);
+        view.setPadding(new Insets(12, 20, 12, 20));
         view.setAlignment(Pos.CENTER_LEFT);
-        view.setStyle("-fx-background-color: #2c3e50;");
+        view.setStyle(Estilos.STYLE_TOPBAR);
     }
 
     public HBox getView() {
